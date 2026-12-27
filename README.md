@@ -33,17 +33,24 @@ The app speaks and reads **Italian only**, because nonna does.
 
 ## Use it yourself
 
-You need an Android tablet, a USB cable, and a computer with macOS or Linux, JDK 21 and the Android SDK.
+You need an Android tablet, a USB cable, and a computer with macOS or Linux and the [Android platform tools](https://developer.android.com/tools/releases/platform-tools).
 
-**1. Build the app**
+**1. Get the app.** Download this project, then put [`audiolibri.apk`](https://github.com/Beautygg00/nonna-audiobooks/releases/latest/download/audiolibri.apk) in its folder:
 
 ```bash
 git clone https://github.com/Beautygg00/nonna-audiobooks.git
 cd nonna-audiobooks
-./gradlew assembleOpenSourceRelease
+curl -LO https://github.com/Beautygg00/nonna-audiobooks/releases/latest/download/audiolibri.apk
 ```
 
-If your Android SDK isn't in `~/Library/Android/sdk`, set `ANDROID_HOME` to its folder first.
+The scripts look for `platform-tools` inside `~/Library/Android/sdk`. If yours is elsewhere, set `ANDROID_HOME` to the folder that contains it.
+
+<details>
+<summary>Prefer to build it yourself?</summary>
+
+With JDK 21 and the Android SDK installed, run `./gradlew assembleOpenSourceRelease`. The install script picks up your build. An app you built can't update one installed from the release, because they are signed with different keys.
+
+</details>
 
 **2. Install it.** Turn on USB debugging on the tablet, plug it in, then:
 

@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.."
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb"
 APP=it.audiolibri.nonna
 APK=app/build/outputs/apk/openSource/release/app-openSource-release.apk
+# Senza una build locale usa l'APK scaricato dalle release, messo nella cartella del progetto.
+[ -f "$APK" ] || APK=audiolibri.apk
 
 if [ "$("$ADB" devices | grep -c $'\tdevice$')" != 1 ]; then
   echo "Collega UN solo tablet via USB, con il debug USB attivo, e accetta la richiesta sul suo schermo."
