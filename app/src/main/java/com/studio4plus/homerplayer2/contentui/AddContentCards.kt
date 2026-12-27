@@ -69,41 +69,14 @@ fun AddContentCardsColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val cardModifier = Modifier.fillMaxWidth()
-        val samplesCard = @Composable {
-            AddContentTypeCard(
-                stringResource(R.string.content_add_dialog_samples_card_title),
-                stringResource(R.string.content_add_dialog_samples_card_description),
-                icon = R.drawable.icon_download,
-                onClick = onDownloadSamples,
-                modifier = cardModifier,
-            )
-        }
-
-        if (showSamples == SamplesCard.ShowFirst) {
-            samplesCard()
-        }
-
         AddContentTypeCard(
             stringResource(R.string.content_add_dialog_folder_card_title),
             stringResource(R.string.content_add_dialog_folder_card_description),
             icon = R.drawable.icon_folder,
             onClick = onAddFolder,
-            onLearnMoreClick = onLearnMoreFolders,
             modifier = cardModifier,
         )
 
-        AddContentTypeCard(
-            stringResource(R.string.content_add_dialog_podcast_card_title),
-            stringResource(R.string.content_add_dialog_podcast_card_description),
-            icon = R.drawable.icon_podcasts,
-            onClick = onAddPodcast,
-            onLearnMoreClick = onLearnMorePodcasts,
-            modifier = cardModifier,
-        )
-
-        if (showSamples == SamplesCard.ShowLast) {
-            samplesCard()
-        }
     }
 }
 

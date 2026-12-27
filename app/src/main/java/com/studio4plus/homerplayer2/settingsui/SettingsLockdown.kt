@@ -45,6 +45,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.studio4plus.homerplayer2.R
+import com.studio4plus.homerplayer2.base.R as BaseR
 import com.studio4plus.homerplayer2.base.ui.SectionTitle
 import com.studio4plus.homerplayer2.base.ui.theme.HomerPlayer2Theme
 import com.studio4plus.homerplayer2.base.ui.theme.HomerTheme
@@ -60,7 +61,7 @@ import java.time.format.DateTimeFormatter
 
 
 private enum class SettingsLockdownDialogType {
-    ChangeKioskMode, HideSettingsConfirmation, HomeComponentMode, ScreenOrientation
+    ChangeKioskMode, HideSettingsConfirmation, HomeComponentMode, ScreenOrientation, RemoveDeviceOwner
 }
 
 @Composable
@@ -79,6 +80,7 @@ fun SettingsLockdownRoute(
         onSetHomeComponentAlwaysEnabled = viewModel::setHomeComponentAlwaysEnabled,
         onSetScreenOrientation = viewModel::setScreenOrientation,
         onSetShowBatteryIndicator = viewModel::setShowBatteryIndicator,
+        onRemoveDeviceOwner = viewModel::removeDeviceOwner,
         closeSettings = closeSettings
     )
 }
@@ -93,6 +95,7 @@ fun SettingsLockdown(
     onSetHomeComponentAlwaysEnabled: (alwaysEnabled: Boolean) -> Unit,
     onSetScreenOrientation: (newValue: ScreenOrientation) -> Unit,
     onSetShowBatteryIndicator: (show: Boolean) -> Unit,
+    onRemoveDeviceOwner: () -> Unit,
     closeSettings: () -> Unit,
 ) {
     var showUiModeDialog by rememberSaveable { mutableStateOf<SettingsLockdownDialogType?>(null) }
@@ -128,33 +131,6 @@ fun SettingsLockdown(
                 icon = R.drawable.icon_mobile_rotate_lock,
                 modifier = settingItemModifier,
             )
-            SettingItem(
-                label = stringResource(R.string.settings_ui_layout_settings_item),
-                onClick = onOpenLayoutSettings,
-                icon = R.drawable.icon_fit_screen,
-                modifier = settingItemModifier,
-            )
-            SettingSwitch(
-                label = stringResource(R.string.settings_ui_lockdown_show_battery),
-                value = viewState.showBattery,
-                onChange = onSetShowBatteryIndicator,
-                icon = R.drawable.icon_battery_full,
-                modifier = settingItemModifier,
-            )
-            SettingSwitch(
-                label = stringResource(R.string.settings_ui_lockdown_hide_settings_button_item),
-                value = viewState.hideSettingsButton,
-                onChange = { isEnabled ->
-                    if (isEnabled) {
-                        showUiModeDialog = SettingsLockdownDialogType.HideSettingsConfirmation
-                    } else {
-                        onSetHideSettingsButton(false)
-                    }
-                },
-                icon = painterResource(R.drawable.icon_settings_strikethrough),
-                modifier = settingItemModifier
-            )
-
             SectionTitle(
                 R.string.settings_ui_section_advanced,
                 Modifier.padding(horizontal = HomerTheme.dimensions.screenHorizPadding)
@@ -166,6 +142,16 @@ fun SettingsLockdown(
                 icon = R.drawable.icon_mobile_lock_portrait,
                 modifier = settingItemModifier
             )
+
+            if (viewState.fullKioskModeAvailable) {
+                SettingItem(
+                    label = stringResource(R.string.settings_ui_lockdown_remove_owner_item),
+                    summary = stringResource(R.string.settings_ui_lockdown_remove_owner_summary),
+                    onClick = { showUiModeDialog = SettingsLockdownDialogType.RemoveDeviceOwner },
+                    icon = R.drawable.icon_lock_open,
+                    modifier = settingItemModifier
+                )
+            }
 
             val dismissAction = { showUiModeDialog = null }
             when (showUiModeDialog) {
@@ -190,6 +176,19 @@ fun SettingsLockdown(
                     value = viewState.screenOrientation,
                     onValueChange = onSetScreenOrientation,
                     onDismissRequest = dismissAction
+                )
+                SettingsLockdownDialogType.RemoveDeviceOwner -> SelectFromListDialog(
+                    title = stringResource(R.string.settings_ui_lockdown_remove_owner_item),
+                    message = stringResource(R.string.settings_ui_lockdown_remove_owner_summary),
+                    values = listOf(true, false),
+                    produceLabel = @Composable { remove ->
+                        stringResource(
+                            if (remove) R.string.settings_ui_lockdown_kiosk_mode_dialog_disable
+                            else BaseR.string.generic_dialog_cancel
+                        )
+                    },
+                    onValueChange = { remove -> if (remove) onRemoveDeviceOwner() },
+                    onDismissRequest = dismissAction,
                 )
                 null -> Unit
             }
@@ -321,7 +320,7 @@ private fun SettingsLockdownPreview() {
         )
         SettingsLockdown(
             viewState,
-            {}, {}, {}, {}, {}, {}, {}, {}
+            {}, {}, {}, {}, {}, {}, {}, {}, {}
         )
     }
 }

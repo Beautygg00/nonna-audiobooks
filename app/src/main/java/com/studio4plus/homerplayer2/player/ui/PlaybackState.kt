@@ -73,6 +73,11 @@ class PlaybackState(
     private var lastPlayedBookId: String? = null
     private val mediaState = MutableStateFlow<MediaState>(MediaState.Initializing)
     private var mediaController: Player? = null
+    enum class Event { BookFinished, PlaybackError }
+
+    private val _events = MutableSharedFlow<Event>(extraBufferCapacity = 4)
+    val events: Flow<Event> = _events
+
     private val eventProgressUpdate = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -93,6 +98,7 @@ class PlaybackState(
                         super.onPlayerError(error)
                         val uri = mediaController?.currentMediaItem?.localConfiguration?.uri
                         Timber.w(error, "Player error: ${error.errorCodeName}, $uri")
+                        _events.tryEmit(Event.PlaybackError)
                     }
 
                     override fun onPlaybackStateChanged(playbackState: Int) {
@@ -100,6 +106,7 @@ class PlaybackState(
                         Timber.d("Playback state changed %d", playbackState)
                         mediaState.value = mediaController!!.getMediaState()
                         eventProgressUpdate.tryEmit(Unit)
+                        if (playbackState == Player.STATE_ENDED) _events.tryEmit(Event.BookFinished)
                     }
 
                     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
@@ -124,6 +131,12 @@ class PlaybackState(
         mediaController?.stop()
         mediaController?.let { controller ->
             val mediaItemsWithStartPosition = getBookMediaItemsWithStartPosition(book)
+            if (mediaItemsWithStartPosition.mediaItems.isEmpty()) {
+                // The player would report it as finished.
+                Timber.w("No playable files in '%s'", book.displayName)
+                _events.tryEmit(Event.PlaybackError)
+                return
+            }
             with(mediaItemsWithStartPosition) {
                 controller.setMediaItems(mediaItems)
                 controller.seekTo(startIndex, startPositionMs)

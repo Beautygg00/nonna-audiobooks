@@ -33,8 +33,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.Single
+import timber.log.Timber
+
+private const val RETRY_DELAY_MS = 15_000L
 
 @Single
 class AudiobooksUpdater(
@@ -66,8 +70,30 @@ class AudiobooksUpdater(
         }
     }
 
+    private fun retryLater() {
+        mainScope.launch {
+            delay(RETRY_DELAY_MS)
+            triggerFlow.tryEmit(Unit)
+        }
+    }
+
     private suspend fun scan(folders: List<AudiobooksFolder>) {
-        val scannedItems = scanner.scan(folders.map { it.uri }).map { item ->
+        val scanResults =
+            try {
+                scanner.scan(folders.map { it.uri })
+            } catch (e: FolderUnreadableException) {
+                // Replacing books deletes their play positions, don't do that when the storage is
+                // only temporarily unavailable.
+                Timber.w(e, "Folder unreadable, keeping current books")
+                retryLater()
+                return
+            }
+        if (scanResults.isEmpty() && folders.isNotEmpty() && audiobooksDao.hasBooks()) {
+            Timber.w("Folders are unexpectedly empty, keeping current books")
+            retryLater()
+            return
+        }
+        val scannedItems = scanResults.map { item ->
             Pair(
                 item.audiobook,
                 item.uris.mapIndexed { index, uri ->

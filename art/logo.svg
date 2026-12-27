@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A grandma with headphones whose glasses are a play and a stop button">
+  <rect width="512" height="512" rx="112" fill="#FFD600"/>
+  <g stroke="#111" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- bun and hair -->
+    <circle cx="256" cy="92" r="46" fill="#F4F1EA"/>
+    <path d="M226 82q30-22 60 4M232 106q26-14 48 0" fill="none" stroke-width="8"/>
+    <circle cx="256" cy="282" r="154" fill="#F4F1EA"/>
+    <!-- face -->
+    <path d="M134 290C134 222 190 206 256 178C322 206 378 222 378 290C378 366 326 412 256 412S134 366 134 290Z" fill="#FFCFA8"/>
+    <!-- headphones -->
+    <path d="M92 286C92 86 420 86 420 286" fill="none" stroke-width="26"/>
+    <rect x="62" y="248" width="56" height="112" rx="26" fill="#6EC6FF"/>
+    <rect x="394" y="248" width="56" height="112" rx="26" fill="#6EC6FF"/>
+    <!-- glasses -->
+    <path d="M238 284q18-14 36 0" fill="none"/>
+    <circle cx="188" cy="288" r="52" fill="#00D65B"/>
+    <circle cx="324" cy="288" r="52" fill="#D50000"/>
+    <!-- smile -->
+    <path d="M216 362q40 34 80 0" fill="none"/>
+  </g>
+  <path d="M174 264v48l40-24z" fill="#111" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="304" y="268" width="40" height="40" rx="6" fill="#fff"/>
+  <g fill="#FF8F7A" opacity=".75"><circle cx="178" cy="357" r="15"/><circle cx="334" cy="357" r="15"/></g>
+</svg>

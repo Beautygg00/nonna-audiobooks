@@ -32,8 +32,10 @@ fun AudiobookWithState.totalDurationMs(): Long? =
 
 fun AudiobookWithState.currentPositionMs(): Long {
     val currentUri: Uri = playbackState?.currentUri ?: return 0
+    // The file may have been renamed or removed, playback starts from the beginning then.
+    if (files.none { it.uri == currentUri }) return 0
     val currentUriPositionMs = playbackState.currentPositionMs
     val previousFilesDuration =
-        files.takeWhile { it.uri != currentUri }.sumOf { it.durationMs!! }
+        files.takeWhile { it.uri != currentUri }.sumOf { it.durationMs ?: 0L }
     return previousFilesDuration + currentUriPositionMs
 }

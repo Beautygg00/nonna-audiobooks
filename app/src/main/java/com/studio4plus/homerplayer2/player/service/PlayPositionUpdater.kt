@@ -26,7 +26,6 @@ package com.studio4plus.homerplayer2.player.service
 
 import android.net.Uri
 import androidx.media3.common.Player
-import com.studio4plus.homerplayer2.audiobookfolders.AudiobooksFolderSettings
 import com.studio4plus.homerplayer2.audiobooks.AudiobooksDao
 import com.studio4plus.homerplayer2.player.PlaybackUiStateRepository
 import com.studio4plus.homerplayer2.utils.tickerFlow
@@ -99,15 +98,11 @@ class PlayPositionUpdater(
             if (player.isPlaying) {
                 stateFlow.value = State.Playing(player)
             } else {
-                val currentFileIndex = player.currentMediaItemIndex
-                val currentFileUri = player.currentMediaItem?.localConfiguration?.uri
-                val position = currentFileUri?.let {
-                    Position(currentFileUri, currentFileIndex, player.currentPosition)
-                }
-                stateFlow.value = State.Stopped(lastPosition = position)
-
-                // Rewinding triggers another event.
-                rewindToBeginningIfNeeded(player, currentFileUri)
+                val hasEnded = player.playbackState == Player.STATE_ENDED
+                stateFlow.value = State.Stopped(
+                    lastPosition = if (hasEnded) player.startPosition() else player.lastPosition()
+                )
+                if (hasEnded) rewindToBeginning(player)
             }
         }
     }
@@ -122,19 +117,20 @@ class PlayPositionUpdater(
         }
     }
 
-    private fun rewindToBeginningIfNeeded(player: Player, currentFileUri: Uri?) {
-        if (player.playbackState == Player.STATE_ENDED && currentFileUri != null) {
-            mainScope.launch {
-                // Note: defaults will also be used for podcasts. Better podcast handling
-                // may be needed in the future.
-                val folderSettings = audiobooksDao.getSettingsByFile(currentFileUri)
-                    ?: AudiobooksFolderSettings.defaults
-                if (folderSettings.rewindOnEnd) {
-                    player.seekTo(0, 0L)
-                    player.stop()
-                    // This will trigger another update and save the position at start.
-                }
-            }
+    private fun Player.lastPosition(): Position? =
+        currentMediaItem?.localConfiguration?.uri?.let { uri ->
+            Position(uri, currentMediaItemIndex, currentPosition)
+        }
+
+    private fun Player.startPosition(): Position? =
+        if (mediaItemCount == 0) null
+        else getMediaItemAt(0).localConfiguration?.uri?.let { uri -> Position(uri, 0, 0L) }
+
+    /** A finished book always starts again from the beginning. */
+    private fun rewindToBeginning(player: Player) {
+        mainScope.launch {
+            player.stop()
+            player.seekTo(0, 0L)
         }
     }
 }

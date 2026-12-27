@@ -64,7 +64,9 @@ class ValidateAudiobooksFolders(
             document != null && document.exists() && document.isDirectory
         }
         logInvalidFolders(withoutPermission, notAccessible)
-        return Pair(accessible, withoutPermission + notAccessible)
+        // Folders that are not accessible may come back (storage is not ready right after boot).
+        // Removing them would also delete play positions of all their books.
+        return Pair(accessible + notAccessible, withoutPermission)
     }
 
     private fun logInvalidFolders(noPermission: Collection<Uri>, notAccessible: Collection<Uri>) {

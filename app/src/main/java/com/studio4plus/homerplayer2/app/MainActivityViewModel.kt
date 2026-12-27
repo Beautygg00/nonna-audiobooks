@@ -34,6 +34,7 @@ import com.studio4plus.homerplayer2.settingsdata.ScreenOrientation
 import com.studio4plus.homerplayer2.settingsdata.SettingsDataModule
 import com.studio4plus.homerplayer2.settingsdata.UiSettings
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
@@ -51,8 +52,10 @@ class MainActivityViewModel(
         MainActivityViewState.Ready(!it.onboardingCompleted)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, MainActivityViewState.Loading)
 
-    val lockTask = isFullKioskEnabled()
-        .map { it.isEnabledNow }
+    // The first setup opens system screens (folder and voice), they don't work when locked.
+    val lockTask = combine(isFullKioskEnabled(), appState.data) { kiosk, state ->
+        kiosk.isEnabledNow && state.onboardingCompleted
+    }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     val screenOverloads = uiSettingsStore.data.map {

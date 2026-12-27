@@ -142,12 +142,6 @@ private fun SettingsMain(
         ) {
             val settingItemModifier = Modifier.Companion.defaultSettingsItem()
             SettingItem(
-                label = stringResource(R.string.settings_ui_player_ui_item),
-                onClick = navigatePlayerUiSettings,
-                icon = R.drawable.icon_tune,
-                modifier = settingItemModifier,
-            )
-            SettingItem(
                 label = stringResource(R.string.settings_ui_playback_settings_item),
                 onClick = navigatePlaybackSettings,
                 icon = R.drawable.icon_play_arrow,
@@ -158,12 +152,6 @@ private fun SettingsMain(
                 summary = viewState.content.summary(),
                 onClick = navigateFolders,
                 icon = R.drawable.icon_library_music,
-                modifier = settingItemModifier
-            )
-            SettingItem(
-                label = stringResource(R.string.settings_ui_network_item),
-                onClick = navigateNetworkSettings,
-                icon = R.drawable.icon_cell_wifi,
                 modifier = settingItemModifier
             )
             val ttsSummaryRes = when {

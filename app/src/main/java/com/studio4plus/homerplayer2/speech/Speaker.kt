@@ -152,7 +152,7 @@ class SpeakerTts(private val appContext: Context, private val getLocale: LocaleP
             }
             newTts.setOnUtteranceProgressListener(utteranceListener)
 
-            when (val langResult = newTts.isLanguageAvailable(getLocale())) {
+            when (val langResult = newTts.setLanguage(getLocale())) {
                 TextToSpeech.LANG_NOT_SUPPORTED,
                 TextToSpeech.LANG_MISSING_DATA -> {
                     val error =

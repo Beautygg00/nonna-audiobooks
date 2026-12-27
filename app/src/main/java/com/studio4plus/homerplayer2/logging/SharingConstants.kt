@@ -24,7 +24,9 @@
 
 package com.studio4plus.homerplayer2.logging
 
+import com.studio4plus.homerplayer2.BuildConfig
+
 object SharingConstants {
     const val SHARED_SUBDIR = "shared"
-    const val FILE_PROVIDER_AUTHORITY = "com.studio4plus.homerplayer2.shared"
+    val FILE_PROVIDER_AUTHORITY = BuildConfig.APPLICATION_ID + ".shared"
 }

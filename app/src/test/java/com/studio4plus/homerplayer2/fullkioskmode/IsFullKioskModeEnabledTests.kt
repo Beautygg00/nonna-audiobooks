@@ -70,11 +70,12 @@ class IsFullKioskModeEnabledTests {
     @Test
     fun `initial value is emitted`() = testScope.runTest {
         val value = isFullKioskEnabled().first()
-        assertEquals(IsFullKioskEnabled.Disabled, value)
+        assertEquals(IsFullKioskEnabled.Enabled, value)
     }
 
     @Test
     fun `setting changes while in background are emitted`() = testScope.runTest {
+        uiSettingsStore.updateData { it.copy(fullKioskModeEnableTimestamp = FullKioskModeSetting.DISABLED) }
         isFullKioskEnabled().test {
             assertEquals(IsFullKioskEnabled.Disabled, awaitItem())
             uiSettingsStore.updateData { it.copy(fullKioskModeEnableTimestamp = FullKioskModeSetting.ENABLED) }

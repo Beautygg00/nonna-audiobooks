@@ -86,8 +86,10 @@ fun HomerPLayerUi(
                 if (!viewState.needsOnboarding) {
                     LaunchedEffect(eventNavigateToPlayer, navBackStack) {
                         eventNavigateToPlayer.collect {
-                            navBackStack.clear()
-                            navBackStack.go(PlayerDestination)
+                            if (navBackStack.navBackStack.lastOrNull() != PlayerDestination) {
+                                navBackStack.clear()
+                                navBackStack.go(PlayerDestination)
+                            }
                         }
                     }
                 }

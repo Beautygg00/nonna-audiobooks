@@ -39,6 +39,9 @@ data class Audiobook(
     val progress: Float,
 )
 
+/** 100 only when the end has been reached. */
+fun Audiobook.progressPercent(): Int = (progress * 100).toInt().coerceIn(0, 100)
+
 fun AudiobooksDao.AudiobookWithState.toAudiobook(): Audiobook {
     val totalNonZeroDurationMs =
         totalDurationMs()?.takeIf { it > 0 }?.toFloat() ?: Float.MAX_VALUE

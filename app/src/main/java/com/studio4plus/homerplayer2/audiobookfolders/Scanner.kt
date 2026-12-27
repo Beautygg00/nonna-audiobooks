@@ -51,12 +51,18 @@ private const val COLUMN_MIME_TYPE = 2
 
 private const val SENTRY_SCAN_INFO = "Scan info"
 
+/** The folder can't be read right now, e.g. storage is not ready yet just after boot. */
+class FolderUnreadableException(uri: Uri, cause: Throwable? = null) :
+    Exception("Unable to read $uri", cause)
+
 @Single
 class Scanner(
     private val contentResolver: ContentResolver,
     private val dispatcherProvider: DispatcherProvider
 ) {
     data class ScanResult(val audiobook: Audiobook, val uris: List<Uri>)
+
+    /** Throws [FolderUnreadableException] if any of the folders can't be read. */
 
     suspend fun scan(folderUris: List<Uri>): List<ScanResult> =
         withContext(dispatcherProvider.Io) {
@@ -78,36 +84,40 @@ class Scanner(
         )
         Timber.d("Scan audiobooks in: %s", folderUri.toString())
 
-        val cursor = contentResolver.query(childrenUri, DOCUMENTS_PROJECTION, null, null, null)
-        return if (cursor == null) {
-            Timber.w("null cursor returned for query %s", childrenUri.toString())
-            emptyList()
-        } else {
-            cursor.mapNotNull {
-                val fileName = cursor.getString(COLUMN_DISPLAY_NAME)
-                if (fileName.startsWith(".")) return@mapNotNull null
+        val cursor = queryChildren(childrenUri)
+        return cursor.mapNotNull {
+            val fileName = cursor.getString(COLUMN_DISPLAY_NAME)
+            if (fileName.startsWith(".")) return@mapNotNull null
 
-                Timber.d("Scanning file: $fileName")
-                val bookId = "$folderUri/$fileName"
-                val documentId = cursor.getString(COLUMN_ID)
-                if (isFolder(cursor.getString(COLUMN_MIME_TYPE))) {
-                    scanAudiobook(
-                        bookId = bookId,
-                        rootFolderUri = folderUri,
-                        folderDocumentId = documentId,
-                        folderName = fileName
-                    )
-                } else {
-                    scanSingleFileAudiobook(
-                        bookId = bookId,
-                        rootFolderUri = folderUri,
-                        documentId = documentId,
-                        fileName = fileName,
-                    )
-                }
+            Timber.d("Scanning file: $fileName")
+            val bookId = "$folderUri/$fileName"
+            val documentId = cursor.getString(COLUMN_ID)
+            if (isFolder(cursor.getString(COLUMN_MIME_TYPE))) {
+                scanAudiobook(
+                    bookId = bookId,
+                    rootFolderUri = folderUri,
+                    folderDocumentId = documentId,
+                    folderName = fileName
+                )
+            } else if (isAudioFile(fileName, cursor.getString(COLUMN_MIME_TYPE))) {
+                scanSingleFileAudiobook(
+                    bookId = bookId,
+                    rootFolderUri = folderUri,
+                    documentId = documentId,
+                    fileName = fileName,
+                )
+            } else {
+                null
             }
         }
     }
+
+    private fun queryChildren(childrenUri: Uri): Cursor =
+        try {
+            contentResolver.query(childrenUri, DOCUMENTS_PROJECTION, null, null, null)
+        } catch (e: Exception) {
+            throw FolderUnreadableException(childrenUri, e)
+        } ?: throw FolderUnreadableException(childrenUri)
 
     @WorkerThread
     private fun scanFileFolder(folderUri: Uri): List<ScanResult> {
@@ -120,15 +130,16 @@ class Scanner(
         }
     }
 
-    private fun scanAudiobook(bookId: String, rootFolderUri: Uri, folderDocumentId: String, folderName: String): ScanResult {
+    private fun scanAudiobook(bookId: String, rootFolderUri: Uri, folderDocumentId: String, folderName: String): ScanResult? {
         val files = scanAudiobookFiles(rootFolderUri, folderDocumentId, folderName)
-            .sortedBy { it.first } // Can't rely on content provider sorting.
+            .sortedWith(compareBy(NaturalOrder) { it.first }) // Can't rely on content provider sorting.
             .map { it.second }
+        if (files.isEmpty()) return null
         return scanResult(bookId, rootFolderUri, folderName, files)
     }
 
     private fun scanAudiobook(bookId: String, rootFolderUri: Uri, folder: File): ScanResult {
-        val files = scanAudiobookFiles(folder).sorted()
+        val files = scanAudiobookFiles(folder).sortedWith(compareBy(NaturalOrder) { it.toString() })
         return scanResult(bookId, rootFolderUri, folder.name, files)
     }
 
@@ -156,30 +167,21 @@ class Scanner(
         CrashReporting.setContext(SENTRY_SCAN_INFO, "path '$path', rootUri '$rootUri'")
         val childrenUri =
             DocumentsContract.buildChildDocumentsUriUsingTree(rootUri, folderDocumentId)
-        val cursor = contentResolver.query(
-            childrenUri,
-            DOCUMENTS_PROJECTION,
-            null,
-            null,
-            null,
-        )
-        return if (cursor == null) {
-            Timber.w("null cursor returned for query %s", childrenUri.toString())
-            emptyList()
-        } else {
-            cursor.flatMap {
-                val fileName = cursor.getString(COLUMN_DISPLAY_NAME)
-                if (fileName.startsWith(".")) return@flatMap null
+        val cursor = queryChildren(childrenUri)
+        return cursor.flatMap {
+            val fileName = cursor.getString(COLUMN_DISPLAY_NAME)
+            if (fileName.startsWith(".")) return@flatMap null
 
-                val filePath = "$path/$fileName"
-                val documentId = cursor.getString(COLUMN_ID)
-                val mimeType = cursor.getString(COLUMN_MIME_TYPE)
-                if (isFolder(mimeType)) {
-                    scanAudiobookFiles(rootUri, documentId, filePath)
-                } else {
-                    val uri = DocumentsContract.buildDocumentUriUsingTree(rootUri, documentId)
-                    listOf(filePath to uri)
-                }
+            val filePath = "$path/$fileName"
+            val documentId = cursor.getString(COLUMN_ID)
+            val mimeType = cursor.getString(COLUMN_MIME_TYPE)
+            if (isFolder(mimeType)) {
+                scanAudiobookFiles(rootUri, documentId, filePath)
+            } else if (!isAudioFile(fileName, mimeType)) {
+                null
+            } else {
+                val uri = DocumentsContract.buildDocumentUriUsingTree(rootUri, documentId)
+                listOf(filePath to uri)
             }
         }
     }

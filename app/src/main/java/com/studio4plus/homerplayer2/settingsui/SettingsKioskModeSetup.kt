@@ -68,7 +68,6 @@ fun SettingsKioskModeSetup() {
             .padding(horizontal = HomerTheme.dimensions.screenHorizPadding)
             .navigationBarsPadding()
     ) {
-        val context = LocalContext.current
         Text(
             text = stringResource(R.string.settings_ui_kiosk_mode_setup_description1),
             modifier = Modifier.padding(bottom = 4.dp)
@@ -78,22 +77,6 @@ fun SettingsKioskModeSetup() {
         Spacer(modifier = Modifier.height(12.dp))
         Text(text = stringResource(R.string.settings_ui_kiosk_mode_setup_description2))
 
-        Button(
-            onClick = { openSetupInstructions(context) },
-            modifier = Modifier
-                .padding(top = 24.dp)
-                .align(Alignment.CenterHorizontally)
-        ) {
-            Text(stringResource(R.string.settings_ui_kiosk_mode_setup_open_instructions))
-        }
-        Text(
-            stringResource(BaseR.string.generic_website_alternative, Constants.UrlKioskSetupInstructions),
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .padding(top = 8.dp)
-                .align(Alignment.CenterHorizontally)
-        )
     }
 }
 
@@ -113,13 +96,6 @@ private fun BulletText(
         Text(text, style = style)
     }
 }
-
-private fun openSetupInstructions(context: Context) {
-    context.startActivity(
-        Intent(Intent.ACTION_VIEW, Uri.parse(Constants.UrlKioskSetupInstructions))
-    )
-}
-
 @Preview
 @Composable
 private fun PreviewSettingsKioskModeSetup() {

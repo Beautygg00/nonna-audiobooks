@@ -1,125 +1,125 @@
 <resources>
-    <string name="app_name" translatable="false">Homer Audio Player</string>
+    <string name="app_name" translatable="false">Audiolibri</string>
     <string name="app_tag" translatable="false">homerplayer2</string>
 
-    <string name="audiobook_folder_accessibility_action_edit">Edit</string>
-    <string name="audiobook_folder_accessibility_menu_action_remove">Remove</string>
-    <string name="audiobook_folder_add_error_dialog">Unable to open file chooser</string>
+    <string name="audiobook_folder_accessibility_action_edit">Modifica</string>
+    <string name="audiobook_folder_accessibility_menu_action_remove">Rimuovi</string>
+    <string name="audiobook_folder_add_error_dialog">Impossibile aprire la scelta dei file</string>
     <!-- Header about the list of contents of audiobooks folder. -->
-    <string name="audiobook_folder_contents_title">Contents</string>
-    <string name="audiobook_folder_content_scanning">Scanning…</string>
+    <string name="audiobook_folder_contents_title">Contenuto</string>
+    <string name="audiobook_folder_content_scanning">Ricerca in corso…</string>
     <!-- Content description for accessibility services.
          Indicates that content is being scanned and more information will be available in a moment. -->
-    <string name="audiobook_folder_content_scanning_content_description">Scanning</string>
+    <string name="audiobook_folder_content_scanning_content_description">Ricerca in corso</string>
     <!-- Current position and total time of an audiobook.
          %1$s - current position, e.g. 1:02:45,
          %2$s - total time, e.g. 2:30:10.
 
          Example: 1:02:45 / 2:30:10 -->
     <string name="audiobook_folder_content_time_format">%1$s / %2$s</string>
-    <string name="audiobook_folder_samples_folder_name">Sample books</string>
-    <string name="audiobook_folder_samples_downloading_label">Downloading…</string>
-    <string name="audiobook_folder_samples_downloading_content_description">Downloading</string>
-    <string name="audiobook_folder_no_books_found">(no audiobooks found in this folder)</string>
+    <string name="audiobook_folder_samples_folder_name">Libri di prova</string>
+    <string name="audiobook_folder_samples_downloading_label">Scaricamento…</string>
+    <string name="audiobook_folder_samples_downloading_content_description">Scaricamento in corso</string>
+    <string name="audiobook_folder_no_books_found">(nessun audiolibro in questa cartella)</string>
     <!-- Describes folder contents for accessibility services.
          Parameters:
          - %1$d - book count
          - %2$s - list of book titles, contains only the first few.
       -->
     <plurals name="audiobook_folder_content_description">
-        <item quantity="one">%1$d book: %2$s</item>
-        <item quantity="other">%1$d books starting with: %2$s</item>
+        <item quantity="one">%1$d libro: %2$s</item>
+        <item quantity="other">%1$d libri, a partire da: %2$s</item>
     </plurals>
 
     <plurals name="battery_level_content_description">
-        <item quantity="one">battery %1$d percent</item>
-        <item quantity="other">battery %1$d percent</item>
+        <item quantity="one">batteria %1$d per cento</item>
+        <item quantity="other">batteria %1$d per cento</item>
     </plurals>
     <plurals name="battery_level_charging_content_description">
-        <item quantity="one">battery charging, %1$d percent</item>
-        <item quantity="other">battery charging, %1$d percent</item>
+        <item quantity="one">batteria in carica, %1$d per cento</item>
+        <item quantity="other">batteria in carica, %1$d per cento</item>
     </plurals>
 
-    <string name="browse_settings_button_accessibility_label">Settings</string>
+    <string name="browse_settings_button_accessibility_label">Impostazioni</string>
 
     <!-- Label for button opening a dialog for adding new content. -->
-    <string name="content_add_button">Add…</string>
+    <string name="content_add_button">Aggiungi…</string>
     <!-- Title for card for adding a new folder with audiobooks or other audio files. -->
-    <string name="content_add_dialog_folder_card_title">Audiobooks folder</string>
+    <string name="content_add_dialog_folder_card_title">Cartella degli audiolibri</string>
     <!-- Description for card for adding a new folder with audiobooks or other audio files. -->
-    <string name="content_add_dialog_folder_card_description">Select a folder with audiobooks, poetry or music albums on this device.</string>
+    <string name="content_add_dialog_folder_card_description">Scegli la cartella del tablet che contiene gli audiolibri: una sottocartella per ogni libro.</string>
     <string name="content_add_dialog_podcast_card_title">Podcast</string>
-    <string name="content_add_dialog_podcast_card_description">Add a podcast channel. Homer will be automatically updating and downloading the most recent episodes.</string>
-    <string name="content_add_dialog_samples_card_title">Sample books</string>
-    <string name="content_add_dialog_samples_card_description">Test the application with several sample book fragments.</string>
-    <string name="content_add_folder_error_exists">This folder has already been added</string>
-    <string name="content_dialog_remove_message">Are you sure?</string>
-    <string name="content_dialog_remove_button_remove">Remove</string>
+    <string name="content_add_dialog_podcast_card_description">Aggiungi un podcast. Le puntate più recenti verranno scaricate da sole.</string>
+    <string name="content_add_dialog_samples_card_title">Libri di prova</string>
+    <string name="content_add_dialog_samples_card_description">Prova l\'app con alcuni brani di esempio.</string>
+    <string name="content_add_folder_error_exists">Questa cartella è già stata aggiunta</string>
+    <string name="content_dialog_remove_message">Vuoi rimuoverla? Si perde anche il segno di tutti i suoi libri. I file restano sul tablet.</string>
+    <string name="content_dialog_remove_button_remove">Rimuovi</string>
     <!-- Error message displayed when downloading sample audiobooks fails. -->
-    <string name="content_samples_download_error">Samples download failed. Check your network connection and try again.</string>
+    <string name="content_samples_download_error">Scaricamento non riuscito. Controlla la connessione e riprova.</string>
     <!-- Error message displayed when installation of sample audiobooks fails.
          %1$s - error message.
     -->
-    <string name="content_samples_install_error">Samples installation failed. %1$s</string>
-    <string name="content_section_title_audiobooks">Audiobooks folders</string>
-    <string name="content_section_title_podcasts">Podcasts</string>
+    <string name="content_samples_install_error">Installazione dei libri di prova non riuscita. %1$s</string>
+    <string name="content_section_title_audiobooks">Cartelle degli audiolibri</string>
+    <string name="content_section_title_podcasts">Podcast</string>
     <!-- A phrase to indicate that a book or podcast episode is new. It is used only when reading
          titles with text-to-speech. It is added in front of the title.
 
          Example:
          New. Alice in Wonderland -->
-    <string name="content_tts_new_title">New</string>
+    <string name="content_tts_new_title">Nuovo</string>
 
-    <string name="onboarding_content_title">Audiobooks and Podcasts</string>
-    <string name="onboarding_content_description">Please add at least one folder with your audiobooks or one podcast.</string>
-    <string name="onboarding_folder_title">Audiobooks folder</string>
+    <string name="onboarding_content_title">Audiolibri</string>
+    <string name="onboarding_content_description">Aggiungi la cartella che contiene gli audiolibri.</string>
+    <string name="onboarding_folder_title">Cartella degli audiolibri</string>
     <string name="onboarding_podcast_title">Podcast</string>
-    <string name="onboarding_speech_title">Speak book titles</string>
-    <string name="onboarding_speech_description">Homer can read book titles aloud.\nYou can test the voice now or change it later.</string>
-    <string name="onboarding_speech_open_settings_description">Want a different voice or language?</string>
-    <string name="onboarding_speech_open_settings">Open text-to-speech settings</string>
-    <string name="onboarding_speech_skip">Skip for now</string>
-    <string name="onboarding_step_done">Done</string>
-    <string name="onboarding_step_next">Next</string>
-    <string name="onboarding_step_skip">Skip</string>
+    <string name="onboarding_speech_title">Prova della voce</string>
+    <string name="onboarding_speech_description">L\'app dice ad alta voce i titoli e quello che succede.\nProva la voce: deve parlare in italiano.</string>
+    <string name="onboarding_speech_open_settings_description">Vuoi cambiare voce, o non si sente in italiano?</string>
+    <string name="onboarding_speech_open_settings">Apri le impostazioni della voce</string>
+    <string name="onboarding_speech_skip">Salta per ora</string>
+    <string name="onboarding_step_done">Fatto</string>
+    <string name="onboarding_step_next">Avanti</string>
+    <string name="onboarding_step_skip">Salta</string>
 
-    <string name="playback_fast_forward_button_description">Fast forward</string>
-    <string name="playback_fast_rewind_button_description">Rewind</string>
-    <string name="playback_forward10_button_description">Forward 10 seconds</string>
-    <string name="playback_replay30_rewind_button_description">Back 30 seconds</string>
-    <string name="playback_play_button_description">Play</string>
-    <string name="playback_stop_button_description">Stop</string>
-    <string name="playback_volume_up_button_description">Volume Up</string>
-    <string name="playback_volume_down_button_description">Volume Down</string>
+    <string name="playback_fast_forward_button_description">Capitolo successivo</string>
+    <string name="playback_fast_rewind_button_description">Capitolo precedente</string>
+    <string name="playback_forward10_button_description">Avanti di 10 secondi</string>
+    <string name="playback_replay30_rewind_button_description">Indietro di 30 secondi</string>
+    <string name="playback_play_button_description">Ascolta</string>
+    <string name="playback_stop_button_description">Ferma</string>
+    <string name="playback_volume_up_button_description">Alza il volume</string>
+    <string name="playback_volume_down_button_description">Abbassa il volume</string>
 
-    <string name="player_no_books_title">No audiobooks yet</string>
-    <string name="player_no_books_message">Open settings and add a folder with audiobooks or some podcasts</string>
-    <string name="player_no_books_podcasts_title">Podcasts downloading</string>
-    <string name="player_no_books_podcasts_message">Podcast episodes will show up as soon as they are fully downloaded. This may take a few minutes.</string>
+    <string name="player_no_books_title">Nessun audiolibro</string>
+    <string name="player_no_books_message">Apri le impostazioni e aggiungi una cartella di audiolibri</string>
+    <string name="player_no_books_podcasts_title">Scaricamento dei podcast</string>
+    <string name="player_no_books_podcasts_message">Le puntate compaiono quando sono state scaricate del tutto. Può servire qualche minuto.</string>
 
-    <string name="podcast_accessibility_action_edit">Edit</string>
-    <string name="podcast_add_dialog_latest_episode">Latest episode:</string>
-    <string name="podcast_add_dialog_add_button">Add podcast</string>
-    <string name="podcast_download_info_in_background">Podcast episodes will show up among audiobooks once they are fully downloaded.\nThis may take several minutes.</string>
-    <string name="podcast_download_info_unmetered_network">Podcasts are configured to download only on WiFi networks.</string>
-    <string name="podcast_download_info_change_network_settings_button">Change</string>
-    <string name="podcast_edit_episode_count">Episode count</string>
+    <string name="podcast_accessibility_action_edit">Modifica</string>
+    <string name="podcast_add_dialog_latest_episode">Ultima puntata:</string>
+    <string name="podcast_add_dialog_add_button">Aggiungi podcast</string>
+    <string name="podcast_download_info_in_background">Le puntate compaiono tra gli audiolibri quando sono state scaricate del tutto.\nPossono servire alcuni minuti.</string>
+    <string name="podcast_download_info_unmetered_network">I podcast si scaricano solo con il Wi-Fi.</string>
+    <string name="podcast_download_info_change_network_settings_button">Cambia</string>
+    <string name="podcast_edit_episode_count">Numero di puntate</string>
     <!-- Header above list of switches for configuring episode display name in browse screen. -->
-    <string name="podcast_edit_title_episode_display_name">Episode display name</string>
+    <string name="podcast_edit_title_episode_display_name">Nome mostrato della puntata</string>
     <!-- Header above list of podcast episodes in the podcast edit screen. -->
-    <string name="podcast_edit_title_episodes">Episodes</string>
+    <string name="podcast_edit_title_episodes">Puntate</string>
     <!-- Label for switch for including episode date in episode display name in browse screen. -->
-    <string name="podcast_edit_name_episode_date">Episode date</string>
+    <string name="podcast_edit_name_episode_date">Data della puntata</string>
     <!-- Label for switch for including episode title in episode display name in browse screen. -->
-    <string name="podcast_edit_name_episode_title">Episode title</string>
+    <string name="podcast_edit_name_episode_title">Titolo della puntata</string>
     <!-- Label for switch for including podcast title in episode display name in browse screen. -->
-    <string name="podcast_edit_name_podcast_title">Podcast title</string>
-    <string name="podcast_feed_error_doesnt_exist">Unknown or incorrect URL</string>
-    <string name="podcast_feed_error_ssl_error">SSL certificate error</string>
-    <string name="podcast_feed_error_download">Error downloading podcast feed</string>
-    <string name="podcast_feed_error_parse">Unable to process podcast data</string>
-    <string name="podcast_info_no_episodes_found">Podcast has no episodes</string>
-    <string name="podcast_info_latest_episode_date">Latest: %1$s</string>
+    <string name="podcast_edit_name_podcast_title">Titolo del podcast</string>
+    <string name="podcast_feed_error_doesnt_exist">Indirizzo sconosciuto o sbagliato</string>
+    <string name="podcast_feed_error_ssl_error">Errore del certificato SSL</string>
+    <string name="podcast_feed_error_download">Errore nello scaricare il podcast</string>
+    <string name="podcast_feed_error_parse">Impossibile leggere i dati del podcast</string>
+    <string name="podcast_info_no_episodes_found">Il podcast non ha puntate</string>
+    <string name="podcast_info_latest_episode_date">Ultima: %1$s</string>
     <!-- Display format for podcast episode:
          %1$s - podcast title
          %2$d - episode publication date
@@ -143,184 +143,217 @@
          The date format pattern is documented here: https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html
          -->
     <string name="podcast_episode_name_date_format">d MMMM</string>
-    <string name="podcast_search_label">Podcast search</string>
-    <string name="podcast_search_hint">Search by title and author or add RSS url</string>
-    <string name="podcast_search_error_title">Error</string>
-    <string name="podcast_search_error_message">Unable to fetch search results</string>
+    <string name="podcast_search_label">Cerca podcast</string>
+    <string name="podcast_search_hint">Cerca per titolo e autore o inserisci un indirizzo RSS</string>
+    <string name="podcast_search_error_title">Errore</string>
+    <string name="podcast_search_error_message">Impossibile ottenere i risultati</string>
     <plurals name="podcast_search_first_results">
-        <item quantity="one">Showing first result</item>
-        <item quantity="other">Showing first %1$d results</item>
+        <item quantity="one">Primo risultato</item>
+        <item quantity="other">Primi %1$d risultati</item>
     </plurals>
-    <string name="podcast_search_no_results">No results match the search phrase</string>
-    <string name="podcast_search_popular_title">Popular podcasts</string>
-    <string name="podcast_search_popular_search_for_more">Use search for more podcast results</string>
-    <string name="podcast_search_ratelimit_title">Search service is busy, try later</string>
-    <string name="podcast_search_ratelimit_message">The podcast search service is temporarily unavailable. Please try again later.</string>
-    <string name="podcast_url_instructions_preface">In addition to search you can copy and paste address of the podcast\'s RSS feed into the search field to fetch it directly.</string>
-    <string name="podcast_url_instructions_step1">Open a web browser.</string>
-    <string name="podcast_url_instructions_step2">Open the website of the podcast.</string>
-    <string name="podcast_url_instructions_step3">Find RSS icon or link, long tap for context menu and copy the address to clipboard.</string>
-    <string name="podcast_url_instructions_step4">Return to Homer and long tap the search field to paste the address.</string>
+    <string name="podcast_search_no_results">Nessun risultato</string>
+    <string name="podcast_search_popular_title">Podcast popolari</string>
+    <string name="podcast_search_popular_search_for_more">Usa la ricerca per trovarne altri</string>
+    <string name="podcast_search_ratelimit_title">Ricerca occupata, riprova più tardi</string>
+    <string name="podcast_search_ratelimit_message">La ricerca dei podcast non è disponibile in questo momento. Riprova più tardi.</string>
+    <string name="podcast_url_instructions_preface">Oltre a cercare, puoi incollare l\'indirizzo RSS del podcast nel campo di ricerca.</string>
+    <string name="podcast_url_instructions_step1">Apri un browser.</string>
+    <string name="podcast_url_instructions_step2">Apri il sito del podcast.</string>
+    <string name="podcast_url_instructions_step3">Trova il link RSS, tienilo premuto e copia l\'indirizzo.</string>
+    <string name="podcast_url_instructions_step4">Torna nell\'app e tieni premuto il campo di ricerca per incollarlo.</string>
 
-    <string name="settings_ui_settings_title">Settings</string>
-    <string name="settings_ui_about_item">About the app…</string>
-    <string name="settings_ui_about_title">About Homer Audio Player</string>
-    <string name="settings_ui_content_item">Audiobooks and podcasts…</string>
-    <string name="settings_ui_content_title">Audiobooks and podcasts</string>
+    <string name="settings_ui_settings_title">Impostazioni</string>
+    <string name="settings_ui_about_item">Informazioni…</string>
+    <string name="settings_ui_about_title">Informazioni sull\'app</string>
+    <string name="settings_ui_content_item">Audiolibri…</string>
+    <string name="settings_ui_content_title">Audiolibri</string>
     <!-- Summary for configured audio folders and podcasts.
          %1$s - value of "settings_ui_content_summary_audiobook_folders"
          %2$s - value of "settings_ui_content_summary_pocasts"
 
          Example:
          4 audiobook folders and 2 podcasts. -->
-    <string name="settings_ui_content_summary">%1$s and %2$s</string>
+    <string name="settings_ui_content_summary">%1$s e %2$s</string>
     <plurals name="settings_ui_content_summary_audiobook_folders">
-        <item quantity="one">%1$d audiobooks folder</item>
-        <item quantity="other">%1$d audiobooks folders</item>
+        <item quantity="one">%1$d cartella</item>
+        <item quantity="other">%1$d cartelle</item>
     </plurals>
     <plurals name="settings_ui_content_summary_pocasts">
         <item quantity="one">%1$d podcast</item>
-        <item quantity="other">%1$d podcasts</item>
+        <item quantity="other">%1$d podcast</item>
     </plurals>
-    <string name="settings_ui_content_summary_empty">(no content selected)</string>
-    <string name="settings_ui_folder_title">Audiobooks folder</string>
-    <string name="settings_ui_haptic_feedback_label">Haptic feedback</string>
-    <string name="settings_ui_layout_settings_item">Screen margins…</string>
-    <string name="settings_ui_layout_dialog_message">Drag the edges to adjust screen margins. Rotate screen to adjust the other orientation.</string>
-    <string name="settings_ui_lockdown_settings_item">Lockdown settings…</string>
-    <string name="settings_ui_lockdown_settings_title">Lockdown settings</string>
-    <string name="settings_ui_lockdown_settings_description">Lock down the app to make a device only for playing audiobooks.</string>
-    <string name="settings_ui_lockdown_hide_settings_button_item">Hide settings button</string>
-    <string name="settings_ui_lockdown_hide_settings_dialog_title">Press both buttons to open settings</string>
-    <string name="settings_ui_lockdown_hide_settings_dialog_description">Hide settings button to prevent the user from accidentally opening the settings screen.\nPlease test to enable.</string>
-    <string name="settings_ui_lockdown_hide_settings_dialog_confirm_button">Hide settings button</string>
-    <string name="settings_ui_lockdown_home_component_item">Become a "Home screen" app</string>
-    <string name="settings_ui_lockdown_home_component_kiosk_only">When kiosk mode enabled</string>
-    <string name="settings_ui_lockdown_home_component_kiosk_only_description">Default. You can use other apps when kiosk mode is disabled.</string>
-    <string name="settings_ui_lockdown_home_component_always">Always</string>
-    <string name="settings_ui_lockdown_home_component_always_description">Allows setting Homer as the default home app. Can be more robust if the application gets occasionally stopped and leaves kiosk mode.</string>
-    <string name="settings_ui_lockdown_kiosk_mode_item">Application lockdown (kiosk mode)…</string>
-    <string name="settings_ui_lockdown_kiosk_mode_setting_enabled">Enabled, can\'t exit the application</string>
-    <string name="settings_ui_lockdown_kiosk_mode_setting_disabled">Disabled</string>
+    <string name="settings_ui_content_summary_empty">(nessuna cartella scelta)</string>
+    <string name="settings_ui_folder_title">Cartella degli audiolibri</string>
+    <string name="settings_ui_haptic_feedback_label">Vibrazione al tocco</string>
+    <string name="settings_ui_layout_settings_item">Margini dello schermo…</string>
+    <string name="settings_ui_layout_dialog_message">Trascina i bordi per regolare i margini. Ruota lo schermo per regolare l\'altro verso.</string>
+    <string name="settings_ui_lockdown_settings_item">Blocco del tablet…</string>
+    <string name="settings_ui_lockdown_settings_title">Blocco del tablet</string>
+    <string name="settings_ui_lockdown_settings_description">Trasforma il tablet in un lettore dedicato solo agli audiolibri.</string>
+    <string name="settings_ui_lockdown_hide_settings_button_item">Nascondi il tasto delle impostazioni</string>
+    <string name="settings_ui_lockdown_hide_settings_dialog_title">Premi i due tasti per aprire le impostazioni</string>
+    <string name="settings_ui_lockdown_hide_settings_dialog_description">Nasconde il tasto per evitare aperture involontarie.\nFai una prova per attivarlo.</string>
+    <string name="settings_ui_lockdown_hide_settings_dialog_confirm_button">Nascondi il tasto</string>
+    <string name="settings_ui_lockdown_home_component_item">Usa come schermata principale</string>
+    <string name="settings_ui_lockdown_home_component_kiosk_only">Solo con il blocco attivo</string>
+    <string name="settings_ui_lockdown_home_component_kiosk_only_description">Scelta normale. Senza blocco puoi usare le altre app.</string>
+    <string name="settings_ui_lockdown_home_component_always">Sempre</string>
+    <string name="settings_ui_lockdown_home_component_always_description">Permette di scegliere Audiolibri come schermata principale anche senza blocco.</string>
+    <string name="settings_ui_lockdown_kiosk_mode_item">Blocco sulla sola app…</string>
+    <string name="settings_ui_lockdown_kiosk_mode_setting_enabled">Attivo, non si può uscire dall\'app</string>
+    <string name="settings_ui_lockdown_kiosk_mode_setting_disabled">Non attivo</string>
     <!-- Kiosk mode setting: disable temporarily.
          %1$s - time when the setting will be enabled again.
 
          Example:
          Disabled, will enable at 12:04 -->
-    <string name="settings_ui_lockdown_kiosk_mode_setting_disabled_until">Disabled, will enable at %1$s</string>
-    <string name="settings_ui_lockdown_kiosk_mode_dialog_title">Application lockdown (kiosk mode)</string>
-    <string name="settings_ui_lockdown_kiosk_mode_dialog_description">When enabled, the user cannot exit the app. Notifications are hidden.</string>
-    <string name="settings_ui_lockdown_kiosk_mode_dialog_enable">Enable</string>
-    <string name="settings_ui_lockdown_kiosk_mode_dialog_disable">Disable</string>
-    <string name="settings_ui_lockdown_kiosk_mode_dialog_disable_for_10_minutes">Disable for 10 minutes</string>
-    <string name="settings_ui_lockdown_kiosk_mode_setting_disabled_snackbar">Disabled, lockdown will be automatically enabled at %1$s</string>
-    <string name="settings_ui_kiosk_mode_setup_title">Kiosk mode information</string>
-    <string name="settings_ui_kiosk_mode_setup_description1">Kiosk mode locks down the device within the Homer Audio Player application:</string>
-    <string name="settings_ui_kiosk_mode_setup_description1_bullet1">prevents exiting the application with the "back" button,</string>
-    <string name="settings_ui_kiosk_mode_setup_description1_bullet2">notifications and the top system bar are hidden.</string>
-    <string name="settings_ui_kiosk_mode_setup_description2">This functionality requires a special installation procedure.</string>
-    <string name="settings_ui_kiosk_mode_setup_open_instructions">Open instructions</string>
-    <string name="settings_ui_lockdown_show_battery">Show battery indicator</string>
-    <string name="settings_ui_licenses_item">Licenses…</string>
-    <string name="settings_ui_licenses_title">Licenses</string>
-    <string name="settings_ui_mode_label">Color scheme</string>
-    <string name="settings_ui_mode_dark">Dark</string>
-    <string name="settings_ui_mode_light">Light</string>
-    <string name="settings_ui_mode_system">System</string>
-    <string name="settings_ui_network_item">Network and downloads…</string>
-    <string name="settings_ui_network_title">Network and downloads</string>
-    <string name="settings_ui_network_podcasts_download_network_item">Podcasts download network</string>
-    <string name="settings_ui_network_podcasts_download_network_dialog_title">Podcasts download</string>
-    <string name="settings_ui_network_podcasts_download_network_dialog_message">Homer automatically downloads all podcast episodes to guarantee uninterrupted playback.\nThis may use hundreds of megabytes of data per week.</string>
-    <string name="settings_ui_network_podcasts_download_network_type_any">Mobile and WiFi</string>
-    <string name="settings_ui_network_podcasts_download_network_type_any_description">May incur additional data cost or deplete data limit</string>
-    <string name="settings_ui_network_podcasts_download_network_type_unmetered">WiFi only</string>
-    <string name="settings_ui_network_podcasts_download_network_type_unmetered_description">Only unmetered networks</string>
-    <string name="settings_ui_orientation_item">Orientation</string>
-    <string name="settings_ui_orientation_auto">Auto</string>
-    <string name="settings_ui_orientation_portrait">Portrait</string>
-    <string name="settings_ui_orientation_landscape_auto">Landscape auto</string>
-    <string name="settings_ui_orientation_landscape_locked">Landscape locked</string>
-    <string name="settings_ui_orientation_landscape_locked_reverse">Landscape locked (reverse)</string>
-    <string name="settings_ui_playback_flip_to_stop_item">Flip to stop</string>
-    <string name="settings_ui_playback_flip_to_stop_summary">Put device screen down to stop playback</string>
-    <string name="settings_ui_playback_play_speed_title">Playback speed</string>
-    <string name="settings_ui_playback_rewind_on_end_item">Rewind to beginning when finished…</string>
-    <string name="settings_ui_playback_rewind_on_end_title">Rewind to beginning when finished</string>
-    <string name="settings_ui_playback_rewind_on_end_description">When a book is played to the very end, it will automatically rewind to the beginning for another playback.\nEnable for content that is played repeatedly, e.g. poetry, religious texts, music albums.</string>
-    <string name="settings_ui_playback_rewind_on_resume_label">Rewind when resuming playback</string>
-    <string name="settings_ui_playback_rewind_on_resume_setting_disabled">Disabled</string>
-    <string name="settings_ui_playback_settings_item">Playback settings…</string>
-    <string name="settings_ui_playback_settings_title">Playback settings</string>
-    <string name="settings_ui_playback_sleep_timer_label">Sleep timer</string>
-    <string name="settings_ui_playback_sleep_timer_disabled">Disabled</string>
-    <string name="settings_ui_playback_speed_choice_very_fast">Very fast</string>
-    <string name="settings_ui_playback_speed_choice_fast">Fast</string>
-    <string name="settings_ui_playback_speed_choice_regular">Regular</string>
-    <string name="settings_ui_playback_speed_choice_moderate">Moderate</string>
-    <string name="settings_ui_playback_speed_choice_slow">Slow</string>
-    <string name="settings_ui_playback_speed_choice_very_slow">Very slow</string>
-    <string name="settings_ui_playback_speed_title">Playback speed</string>
-    <string name="settings_ui_player_ui_item">Player controls…</string>
-    <string name="settings_ui_player_ui_title">Player controls</string>
-    <string name="settings_ui_player_ui_book_title">Audiobook title</string>
-    <string name="settings_ui_player_ui_volume_controls">Volume controls</string>
-    <string name="settings_ui_player_ui_ff_rewind_controls">Skip chapter controls</string>
-    <string name="settings_ui_player_ui_seek_controls">Forward/back controls</string>
+    <string name="settings_ui_lockdown_kiosk_mode_setting_disabled_until">Sospeso, torna attivo alle %1$s</string>
+    <string name="settings_ui_lockdown_kiosk_mode_dialog_title">Blocco sulla sola app</string>
+    <string name="settings_ui_lockdown_kiosk_mode_dialog_description">Quando è attivo non si può uscire dall\'app e le notifiche sono nascoste.</string>
+    <string name="settings_ui_lockdown_kiosk_mode_dialog_enable">Attiva</string>
+    <string name="settings_ui_lockdown_kiosk_mode_dialog_disable">Disattiva</string>
+    <string name="settings_ui_lockdown_kiosk_mode_dialog_disable_for_10_minutes">Sospendi per 10 minuti</string>
+    <string name="settings_ui_lockdown_kiosk_mode_setting_disabled_snackbar">Sospeso: il blocco torna attivo alle %1$s</string>
+    <string name="settings_ui_kiosk_mode_setup_title">Come funziona il blocco</string>
+    <string name="settings_ui_kiosk_mode_setup_description1">Il blocco tiene il tablet sempre dentro Audiolibri:</string>
+    <string name="settings_ui_kiosk_mode_setup_description1_bullet1">non si esce con il tasto «indietro»,</string>
+    <string name="settings_ui_kiosk_mode_setup_description1_bullet2">notifiche e barra in alto sono nascoste.</string>
+    <string name="settings_ui_kiosk_mode_setup_description2">Si attiva una volta sola collegando il tablet al computer e usando lo script installa.sh.</string>
+    <string name="settings_ui_kiosk_mode_setup_open_instructions">Apri le istruzioni</string>
+    <string name="settings_ui_lockdown_show_battery">Mostra la batteria</string>
+    <string name="settings_ui_licenses_item">Licenze…</string>
+    <string name="settings_ui_licenses_title">Licenze</string>
+    <string name="settings_ui_mode_label">Colori delle impostazioni</string>
+    <string name="settings_ui_mode_dark">Scuri</string>
+    <string name="settings_ui_mode_light">Chiari</string>
+    <string name="settings_ui_mode_system">Come il tablet</string>
+    <string name="settings_ui_network_item">Rete e scaricamenti…</string>
+    <string name="settings_ui_network_title">Rete e scaricamenti</string>
+    <string name="settings_ui_network_podcasts_download_network_item">Rete per i podcast</string>
+    <string name="settings_ui_network_podcasts_download_network_dialog_title">Scaricamento dei podcast</string>
+    <string name="settings_ui_network_podcasts_download_network_dialog_message">Le puntate si scaricano da sole per evitare interruzioni.\nPossono servire centinaia di megabyte a settimana.</string>
+    <string name="settings_ui_network_podcasts_download_network_type_any">Rete mobile e Wi-Fi</string>
+    <string name="settings_ui_network_podcasts_download_network_type_any_description">Può avere costi o consumare i dati disponibili</string>
+    <string name="settings_ui_network_podcasts_download_network_type_unmetered">Solo Wi-Fi</string>
+    <string name="settings_ui_network_podcasts_download_network_type_unmetered_description">Solo reti senza limiti</string>
+    <string name="settings_ui_orientation_item">Orientamento</string>
+    <string name="settings_ui_orientation_auto">Automatico</string>
+    <string name="settings_ui_orientation_portrait">Verticale</string>
+    <string name="settings_ui_orientation_landscape_auto">Orizzontale automatico</string>
+    <string name="settings_ui_orientation_landscape_locked">Orizzontale fisso</string>
+    <string name="settings_ui_orientation_landscape_locked_reverse">Orizzontale fisso (capovolto)</string>
+    <string name="settings_ui_playback_flip_to_stop_item">Gira per fermare</string>
+    <string name="settings_ui_playback_flip_to_stop_summary">Appoggia il tablet a schermo in giù per fermare la lettura</string>
+    <string name="settings_ui_playback_play_speed_title">Velocità di lettura</string>
+    <string name="settings_ui_playback_rewind_on_end_item">Ricomincia alla fine…</string>
+    <string name="settings_ui_playback_rewind_on_end_title">Ricomincia alla fine</string>
+    <string name="settings_ui_playback_rewind_on_end_description">Quando un libro finisce, riparte dall\'inizio al prossimo ascolto.</string>
+    <string name="settings_ui_playback_rewind_on_resume_label">Torna indietro quando riprende</string>
+    <string name="settings_ui_playback_rewind_on_resume_setting_disabled">No</string>
+    <string name="settings_ui_playback_settings_item">Lettura…</string>
+    <string name="settings_ui_playback_settings_title">Lettura</string>
+    <string name="settings_ui_playback_sleep_timer_label">Fermati da solo dopo</string>
+    <string name="settings_ui_playback_sleep_timer_disabled">Mai</string>
+    <string name="settings_ui_playback_speed_choice_very_fast">Molto veloce</string>
+    <string name="settings_ui_playback_speed_choice_fast">Veloce</string>
+    <string name="settings_ui_playback_speed_choice_regular">Normale</string>
+    <string name="settings_ui_playback_speed_choice_moderate">Un po\' lenta</string>
+    <string name="settings_ui_playback_speed_choice_slow">Lenta</string>
+    <string name="settings_ui_playback_speed_choice_very_slow">Molto lenta</string>
+    <string name="settings_ui_playback_speed_title">Velocità di lettura</string>
+    <string name="settings_ui_player_ui_item">Tasti del lettore…</string>
+    <string name="settings_ui_player_ui_title">Tasti del lettore</string>
+    <string name="settings_ui_player_ui_book_title">Titolo del libro</string>
+    <string name="settings_ui_player_ui_volume_controls">Tasti del volume</string>
+    <string name="settings_ui_player_ui_ff_rewind_controls">Tasti per cambiare capitolo</string>
+    <string name="settings_ui_player_ui_seek_controls">Tasti avanti e indietro</string>
     <string name="settings_ui_podcast_title">Podcast</string>
-    <string name="settings_ui_privacy_policy_item">Privacy policy…</string>
-    <string name="settings_ui_rate_app_item">Rate the application…</string>
-    <string name="settings_ui_section_advanced">Advanced</string>
-    <string name="settings_ui_share_diagnostic_log_title">Share diagnostic log</string>
-    <string name="settings_ui_share_diagnostic_log_summary">Send diagnostic log to developer to report an issue</string>
-    <string name="settings_ui_tts_settings_item">Text-to-speech…</string>
+    <string name="settings_ui_privacy_policy_item">Informativa sulla privacy…</string>
+    <string name="settings_ui_rate_app_item">Valuta l\'app…</string>
+    <string name="settings_ui_section_advanced">Avanzate</string>
+    <string name="settings_ui_share_diagnostic_log_title">Condividi il registro tecnico</string>
+    <string name="settings_ui_share_diagnostic_log_summary">Serve per capire un problema dell\'app</string>
+    <string name="settings_ui_tts_settings_item">Voce…</string>
     <!-- State of Text-to-speech setting: enabled.
          Displayed below settings_ui_tts_settings_item -->
-    <string name="settings_ui_tts_settings_enabled">Enabled</string>
+    <string name="settings_ui_tts_settings_enabled">Attiva</string>
     <!-- State of Text-to-speech setting: disabled.
      Displayed below settings_ui_tts_settings_item -->
-    <string name="settings_ui_tts_settings_disabled">Disabled</string>
-    <string name="settings_ui_tts_settings_title">Text-to-speech</string>
-    <string name="settings_ui_tts_read_book_titles">Read book titles</string>
+    <string name="settings_ui_tts_settings_disabled">Non attiva</string>
+    <string name="settings_ui_tts_settings_title">Voce</string>
+    <string name="settings_ui_tts_read_book_titles">Leggi i titoli</string>
     <!-- Label for setting controlling announcing new books.
     %1$s - the phrase for labeling new content.
 
     Example: Say "New" for new content…
     -->
-    <string name="settings_ui_tts_read_book_titles_announce_new_item">Say \"%1$s\" for new content…</string>
+    <string name="settings_ui_tts_read_book_titles_announce_new_item">Di\' \"%1$s\" per i libri nuovi…</string>
     <!-- Description for the functionality of announcing new content by adding the phrase "New" to the title.
          The word "New" in this description must match "content_tts_new_title". -->
-    <string name="settings_ui_tts_read_book_titles_announce_new_descripton">Identify newly added books and podcast when reading their titles.</string>
+    <string name="settings_ui_tts_read_book_titles_announce_new_descripton">Fa riconoscere i libri appena aggiunti quando ne legge il titolo.</string>
     <!-- Label for switch for announcing "New" book.
         %1$s - the phrase for labeling new content.
 
         Example: Say "New" for new content
     -->
-    <string name="settings_ui_tts_read_book_titles_announce_new_switch">Say \"%1$s\" for new content</string>
+    <string name="settings_ui_tts_read_book_titles_announce_new_switch">Di\' \"%1$s\" per i libri nuovi</string>
     <!-- State of 'Say "new" for new content' setting: enabled.
          Displayed below settings_ui_tts_read_book_titles_announce_new_switch -->
-    <string name="settings_ui_tts_read_book_titles_announce_new_enabled">Enabled</string>
+    <string name="settings_ui_tts_read_book_titles_announce_new_enabled">Attivo</string>
     <!-- State of 'Say "new" for new content' setting: disabled.
          Displayed below settings_ui_tts_read_book_titles_announce_new_switch -->
-    <string name="settings_ui_tts_read_book_titles_announce_new_disabled">Disabled</string>
+    <string name="settings_ui_tts_read_book_titles_announce_new_disabled">Non attivo</string>
     <!-- Button that plays the user's phrase for announcing "New" book. -->
-    <string name="settings_ui_tts_read_book_titles_announce_new_test">Test</string>
-    <string name="settings_ui_tts_open_settings">Open text-to-speech settings…</string>
-    <string name="settings_ui_version_item">Version</string>
+    <string name="settings_ui_tts_read_book_titles_announce_new_test">Prova</string>
+    <string name="settings_ui_tts_open_settings">Apri le impostazioni della voce…</string>
+    <string name="settings_ui_version_item">Versione</string>
 
     <plurals name="settings_time_seconds">
-        <item quantity="one">%1$d second</item>
-        <item quantity="other">%1$d seconds</item>
+        <item quantity="one">%1$d secondo</item>
+        <item quantity="other">%1$d secondi</item>
     </plurals>
     <plurals name="settings_time_minutes">
-        <item quantity="one">%1$d minute</item>
-        <item quantity="other">%1$d minutes</item>
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="other">%1$d minuti</item>
     </plurals>
 
-    <string name="speech_init_say_failed">Playing test phrase failed. Check your text-to-speech settings.</string>
-    <string name="speech_init_tts_error">Unable to initialize text-to-speech. Try a different TTS engine.</string>
-    <string name="speech_init_lang_data_missing">Language data is missing. Please install your language in text-to-speech settings.</string>
-    <string name="speech_init_lang_not_supported">Language not supported. Please install a text-to-speech engine that supports your langauge.</string>
-    <string name="speech_play_test_phrase">Test voice</string>
-    <string name="speech_test_phrase">Alice\'s Adventures in Wonderland</string>
+    <string name="speech_init_say_failed">La prova della voce non è riuscita. Controlla le impostazioni della voce.</string>
+    <string name="speech_init_tts_error">Impossibile avviare la voce. Prova un altro motore vocale.</string>
+    <string name="speech_init_lang_data_missing">Manca la voce italiana. Scaricala dalle impostazioni della voce.</string>
+    <string name="speech_init_lang_not_supported">Questo motore vocale non parla italiano. Installane uno che lo supporti.</string>
+    <string name="speech_play_test_phrase">Prova la voce</string>
+    <string name="speech_test_phrase">Le avventure di Alice nel Paese delle Meraviglie</string>
+
+    <!-- Player buttons. -->
+    <string name="button_listen">ASCOLTA</string>
+    <string name="button_stop">FERMA</string>
+    <string name="button_previous_book">PRIMA</string>
+    <string name="button_next_book">DOPO</string>
+    <string name="button_back">INDIETRO</string>
+    <string name="button_other_books">ALTRI LIBRI</string>
+
+    <string name="progress_percent">%1$d%%</string>
+
+    <!-- Phrases spoken by the player. -->
+    <string name="voice_greeting_continue">Stavi ascoltando: %1$s. Tocca il tasto verde per continuare.</string>
+    <string name="voice_greeting_new">Il libro scelto è: %1$s. Tocca il tasto verde per ascoltare.</string>
+    <string name="voice_play_continue">Continuo: %1$s.</string>
+    <string name="voice_play_new">Comincio: %1$s.</string>
+    <string name="voice_chapter">capitolo %1$s</string>
+    <string name="voice_part">parte %1$s</string>
+    <string name="voice_part_of">parte %1$d di %2$d</string>
+    <string name="voice_percent">sei al %1$d per cento</string>
+    <string name="voice_percent_vowel">sei all\'%1$d per cento</string>
+    <string name="voice_restart">Ricomincio dall\'inizio: %1$s.</string>
+    <string name="voice_stopped">Fermato. Il segno è salvato.</string>
+    <string name="voice_choose_book">Scegli un libro con i tasti gialli. Adesso c\'è: %1$s.</string>
+    <string name="voice_only_one_book">C\'è un solo libro: %1$s.</string>
+    <string name="voice_finished">Il libro è finito.</string>
+    <string name="voice_unreadable">Non riesco a leggere questo libro. Prova con un altro.</string>
+    <string name="voice_no_books">Non ci sono ancora libri.</string>
+    <string name="voice_battery_low">La batteria è quasi scarica. Metti il tablet in carica.</string>
+
+    <!-- Device lock. -->
+    <string name="settings_ui_lockdown_remove_owner_item">Togli il blocco dal tablet…</string>
+    <string name="settings_ui_lockdown_remove_owner_summary">Il tablet torna normale. Per rimettere il blocco serve il computer.</string>
 </resources>

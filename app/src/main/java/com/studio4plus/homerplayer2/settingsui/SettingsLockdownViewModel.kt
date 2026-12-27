@@ -28,6 +28,7 @@ import androidx.datastore.core.DataStore
 import androidx.lifecycle.ViewModel
 import com.studio4plus.homerplayer2.fullkioskmode.IsFullKioskAvailable
 import com.studio4plus.homerplayer2.fullkioskmode.IsFullKioskEnabled
+import com.studio4plus.homerplayer2.fullkioskmode.KioskDeviceOwner
 import com.studio4plus.homerplayer2.settingsdata.ScreenOrientation
 import com.studio4plus.homerplayer2.settingsdata.SettingsDataModule
 import com.studio4plus.homerplayer2.settingsdata.UiSettings
@@ -44,6 +45,7 @@ class SettingsLockdownViewModel(
     private val isFullKioskAvailable: IsFullKioskAvailable,
     private val changeFullKioskModeSetting: ChangeFullKioskModeSetting,
     isFullKioskEnabled: IsFullKioskEnabled,
+    private val deviceOwner: KioskDeviceOwner,
 ) : ViewModel() {
 
     class ViewState(
@@ -71,6 +73,11 @@ class SettingsLockdownViewModel(
 
     fun setFullKioskMode(value: ChangeFullKioskModeSetting.FullKioskModeSetValue) {
         changeFullKioskModeSetting(value)
+    }
+
+    fun removeDeviceOwner() {
+        changeFullKioskModeSetting(ChangeFullKioskModeSetting.FullKioskModeSetValue.Disable)
+        deviceOwner.removeOwnership()
     }
 
     fun setHideSettingsButton(isHidden: Boolean) {

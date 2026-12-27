@@ -97,12 +97,6 @@ private fun SettingsPlayback(
             modifier = settingItemModifier
         )
         SettingItem(
-            label = stringResource(id = R.string.settings_ui_playback_rewind_on_end_item),
-            onClick = navigateRewindOnEndSettings,
-            icon = R.drawable.icon_restart_alt,
-            modifier = settingItemModifier
-        )
-        SettingItem(
             label = stringResource(id = R.string.settings_ui_playback_sleep_timer_label),
             summary = sleepTimerSettingString(seconds = viewState.sleepTimerSeconds),
             onClick = { showDialog = SettingsPlaybackDialogType.SleepTimer },
@@ -148,7 +142,7 @@ private fun SelectRewindOnResumeDialog(
 ) {
     SelectFromRadioListDialog(
         selectedValue = value,
-        values = listOf(0, 5, 15, 30, 60),
+        values = listOf(0, 5, 10, 15, 30, 60),
         produceLabel = { rewindOnResumeSettingString(it) },
         title = stringResource(id = R.string.settings_ui_playback_rewind_on_resume_label),
         onValueChange = onValueChange,

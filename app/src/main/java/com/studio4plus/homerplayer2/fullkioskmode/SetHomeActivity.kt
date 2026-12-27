@@ -43,6 +43,7 @@ import org.koin.core.annotation.Single
 class SetHomeActivity(
     mainScope: CoroutineScope,
     homeComponent: HomeComponent,
+    deviceOwner: KioskDeviceOwner,
     isFullKioskEnabled: IsFullKioskEnabled,
     @Named(SettingsDataModule.UI) uiSettings: DataStore<UiSettings>
 ) {
@@ -51,6 +52,7 @@ class SetHomeActivity(
         .distinctUntilChanged()
 
     init {
+        deviceOwner.applyPolicies()
         homeActivityAlwaysEnabled
             .flatMapLatest { alwaysEnabled ->
                 if (alwaysEnabled) {
@@ -61,7 +63,10 @@ class SetHomeActivity(
                         .distinctUntilChanged()
                 }
             }
-            .onEach { enable -> homeComponent.setEnabled(enable) }
+            .onEach { enable ->
+                homeComponent.setEnabled(enable)
+                deviceOwner.setAsHome(enable)
+            }
             .launchIn(mainScope)
     }
 }

@@ -89,12 +89,6 @@ private fun SettingsAbout(
             modifier = settingItemModifier
         )
         SettingItem(
-            label = stringResource(R.string.settings_ui_privacy_policy_item),
-            onClick = navigatePrivacyPolicy,
-            icon = R.drawable.icon_shield,
-            modifier = settingItemModifier
-        )
-        SettingItem(
             label = stringResource(R.string.settings_ui_licenses_item),
             onClick = navigateLicenses,
             icon = R.drawable.icon_gavel,

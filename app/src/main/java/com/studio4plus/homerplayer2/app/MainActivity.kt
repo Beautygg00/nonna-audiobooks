@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
 
     private val activityViewModel: MainActivityViewModel by viewModel()
     private val eventNavigateToPlayer = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    private var returnToPlayer = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,6 +83,21 @@ class MainActivity : AppCompatActivity() {
         processIntent(intent)
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (returnToPlayer) {
+            returnToPlayer = false
+            eventNavigateToPlayer.tryEmit(Unit)
+        }
+    }
+
+    override fun onStop() {
+        // Don't leave the listener in the settings: when locked, turning the screen off and on
+        // always goes back to the books.
+        returnToPlayer = activityViewModel.lockTask.value
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         activityViewModel.onResume()
@@ -105,11 +121,13 @@ class MainActivity : AppCompatActivity() {
             // There's no onLatest, so use transformLatest
             .transformLatest<Boolean, Unit> { isEnabled ->
                 if (isEnabled) {
-                    windowInsetsControllerCompat.hide(WindowInsetsCompat.Type.statusBars())
+                    windowInsetsControllerCompat.systemBarsBehavior =
+                        WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    windowInsetsControllerCompat.hide(WindowInsetsCompat.Type.systemBars())
                     startLockTaskWithRetry()
                     disableSafeVolumeWarningsIfPossible()
                 } else {
-                    windowInsetsControllerCompat.show(WindowInsetsCompat.Type.statusBars())
+                    windowInsetsControllerCompat.show(WindowInsetsCompat.Type.systemBars())
                     if (activityManager.isInLockTaskMode()) {
                         // API22 crashes when stopLockTask is being called when not in lock task
                         // mode. The check above can be removed for newer versions.

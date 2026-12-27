@@ -24,8 +24,6 @@
 
 package com.studio4plus.homerplayer2.base
 
-import android.content.Context
-import androidx.core.os.ConfigurationCompat
 import org.koin.core.annotation.Factory
 import java.util.Locale
 
@@ -33,15 +31,8 @@ fun interface LocaleProvider {
     operator fun invoke(): Locale
 }
 
+/** The app is only in Italian, regardless of the language of the device. */
 @Factory
-class DefaultLocaleProvider(
-    private val appContext: Context
-) : LocaleProvider {
-    override operator fun invoke(): Locale =
-        // Not sure if there's a difference between locale from configuration on the app Context
-        // and Locale.getDefault() - both react to device language change in testing.
-        // It might be a problem for per-app language settings on Android lower than 13
-        // (https://issuetracker.google.com/issues/243457462) but that's not being used.
-        ConfigurationCompat.getLocales(appContext.resources.configuration).get(0)
-            ?: Locale.getDefault()
+class DefaultLocaleProvider : LocaleProvider {
+    override operator fun invoke(): Locale = Locale.ITALY
 }

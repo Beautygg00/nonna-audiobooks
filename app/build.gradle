@@ -9,7 +9,7 @@ plugins {
 }
 
 def enableComposeMetrics = project.hasProperty("enableComposeMetrics") ? project["enableComposeMetrics"] : false
-def supportedTranslations = ["en", "pl", "ru", "uk", "zh"]
+def supportedTranslations = ["it"]
 
 android {
     namespace 'com.studio4plus.homerplayer2'
@@ -18,11 +18,11 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.studio4plus.homerplayer2"
+        applicationId "it.audiolibri.nonna"
         minSdk libs.versions.android.minSdk.get().toInteger()
         targetSdk 36
-        versionCode 49
-        versionName "1.5.14"
+        versionCode 1
+        versionName "1.0"
 
         // Note: don't set resConfigs, the app needs to support all languages regardless of available translations.
         buildConfigField("String[]", "SUPPORTED_TRANSLATIONS", "{ ${supportedTranslations.collect { "\"$it\"" }.join(", ")} }")
@@ -52,7 +52,9 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            // Without a dedicated key use this computer's one (~/.android/debug.keystore):
+            // updates must be signed with the same key.
+            signingConfig project.hasProperty("keystorePath") ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {

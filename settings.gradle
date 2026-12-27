@@ -1,8 +1,8 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
         google()
         mavenCentral()
+        gradlePluginPortal()
     }
 }
 dependencyResolutionManagement {
@@ -18,7 +18,7 @@ dependencyResolutionManagement {
         }
     }
 }
-rootProject.name = "homerplayer2"
+rootProject.name = "audiolibri"
 include ':analytics'
 include ':analytics:noop'
 include ':analytics:telemetrydeck'
@@ -30,4 +30,3 @@ include ':base'
 include ':crash'
 include ':crash:noop'
 include ':crash:sentry'
-include ':kiosksetup'

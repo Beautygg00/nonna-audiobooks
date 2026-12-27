@@ -72,16 +72,16 @@ data class UiSettings(
     @Deprecated("Use fullKioskModeEnableTimestamp") val fullKioskMode: Boolean? = null,
 
     val enableHapticFeedback: Boolean = false,
-    val fullKioskModeEnableTimestamp: Long = migrate(fullKioskMode) ?: FullKioskModeSetting.DISABLED,
+    val fullKioskModeEnableTimestamp: Long = migrate(fullKioskMode) ?: FullKioskModeSetting.ENABLED,
     val hideSettingsButton: Boolean = false,
     val homeComponentAlwaysEnabled: Boolean = false,
     val playerUiSettings: PlayerUiSettings = PlayerUiSettings(),
-    val readBookTitles: Boolean = false,
+    val readBookTitles: Boolean = true,
     val readBookTitleAnnounceNew: Boolean = true,
     val readBookTitleAnnounceNewPhrase: String? = null,
-    val screenOrientation: ScreenOrientation = ScreenOrientation.AUTO,
+    val screenOrientation: ScreenOrientation = ScreenOrientation.LANDSCAPE_AUTO,
     val showBatteryIndicator: Boolean = false,
-    val uiThemeMode: UiThemeMode = UiThemeMode.SYSTEM,
+    val uiThemeMode: UiThemeMode = UiThemeMode.DARK,
 ) {
     companion object {
         fun migrate(oldValue: Boolean?) = when (oldValue) {

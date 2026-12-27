@@ -4,12 +4,11 @@
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Everything is local: make sure no library brings network access back. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
-
-    <uses-permission android:name="com.studio4plus.homerplayer2.kiosk.permission.KIOSK_RESUME"/>
 
     <queries>
         <intent>
@@ -56,6 +55,19 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- The app is its own device owner, see strumenti/installa.sh -->
+        <receiver
+            android:name=".fullkioskmode.KioskDeviceAdminReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_info" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
         <service
             android:name=".player.service.PlaybackService"
             android:foregroundServiceType="mediaPlayback"
@@ -78,7 +90,7 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.studio4plus.homerplayer2.shared"
+            android:authorities="${applicationId}.shared"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data

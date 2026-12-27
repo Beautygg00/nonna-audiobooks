@@ -29,7 +29,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PlaybackSettings(
     val flipToStop: Boolean = false,
-    val rewindOnResumeSeconds: Int = 0,
+    val rewindOnResumeSeconds: Int = 10,
     val sleepTimerSeconds: Int = 0,
     val playbackSpeed: Float = 1f,
 )

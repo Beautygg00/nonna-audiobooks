@@ -57,6 +57,9 @@ abstract class AudiobooksDao {
     )
     abstract fun getAll(): Flow<List<AudiobookWithState>>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM audiobooks)")
+    abstract suspend fun hasBooks(): Boolean
+
     @VisibleForTesting
     @Query("SELECT * FROM audiobooks ORDER BY id")
     abstract fun getAllForDebug(): List<Audiobook>

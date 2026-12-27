@@ -31,6 +31,7 @@ import android.os.PowerManager.WakeLock
 import androidx.core.content.getSystemService
 import androidx.datastore.core.DataStore
 import androidx.room.Room
+import androidx.room.RoomDatabase
 import com.studio4plus.homerplayer2.BuildConfig
 import com.studio4plus.homerplayer2.R
 import com.studio4plus.homerplayer2.analytics.Analytics
@@ -130,6 +131,9 @@ class AppModule {
     fun database(appContext: Context): AppDatabase =
         Room.databaseBuilder(appContext, AppDatabase::class.java, "app_database")
             .addMigrations(*AppDatabase.migrations)
+            // Unlike the default (WAL), every write reaches the storage before it is confirmed:
+            // the playback position must survive a sudden loss of power.
+            .setJournalMode(RoomDatabase.JournalMode.TRUNCATE)
             .build()
 
     @Factory

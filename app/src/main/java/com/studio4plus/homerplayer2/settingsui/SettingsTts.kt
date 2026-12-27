@@ -127,29 +127,6 @@ private fun SettingsTtsScreen(
             .navigationBarsPadding()
     ) {
         val settingItemModifier = Modifier.defaultSettingsItem()
-        SettingSwitch(
-            label = stringResource(id = R.string.settings_ui_tts_read_book_titles),
-            value = settingsViewState.readBookTitlesEnabled,
-            onChange = onSetReadBookTitles,
-            icon = R.drawable.icon_record_voice_over,
-            modifier = settingItemModifier,
-        )
-        AnimatedVisibility(settingsViewState.readBookTitlesEnabled) {
-            val announceNewSetting = if (settingsViewState.readBookTitlesAnnounceNew) {
-                R.string.settings_ui_tts_read_book_titles_announce_new_enabled
-            } else {
-                R.string.settings_ui_tts_read_book_titles_announce_new_disabled
-            }
-            val announceNewPhrase =
-                settingsViewState.readBookTitlesAnnounceNewPhrase ?: stringResource(R.string.content_tts_new_title)
-            SettingItem(
-                label = stringResource(id = R.string.settings_ui_tts_read_book_titles_announce_new_item, announceNewPhrase),
-                onClick = { showDialog = SettingsTtsDialogType.AnnounceNewSettings },
-                summary = stringResource(announceNewSetting),
-                icon = BaseR.drawable.icon_outlined_info,
-                modifier = settingItemModifier,
-            )
-        }
         SettingItem(
             label = stringResource(R.string.speech_play_test_phrase),
             onClick = onPlayTestPhrase,
@@ -248,7 +225,7 @@ private fun DialogAnnounceNewTitles(
         OutlinedTextField(
             enabled = isPhraseEnabled,
             value = phrase,
-            label = { Text("Phrase") },
+            label = { Text("Frase") },
             onValueChange = { phrase = it },
             singleLine = true,
             modifier = Modifier

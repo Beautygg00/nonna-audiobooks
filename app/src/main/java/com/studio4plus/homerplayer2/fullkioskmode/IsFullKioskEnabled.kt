@@ -75,8 +75,8 @@ class IsFullKioskEnabled(
     }
 
     operator fun invoke(): Flow<Value> = combine(
-        settingsEnableTimestamp, triggerFlow
-    ) { enableTimestamp, time ->
+        settingsEnableTimestamp, triggerFlow, deviceOwnerChanges
+    ) { enableTimestamp, time, _ ->
         when {
             !isFullKioskAvailable() -> Disabled
             enableTimestamp == FullKioskModeSetting.DISABLED -> Disabled

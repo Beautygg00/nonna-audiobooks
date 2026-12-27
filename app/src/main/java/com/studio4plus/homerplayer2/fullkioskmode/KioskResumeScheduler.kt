@@ -31,7 +31,6 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.studio4plus.homerplayer2.base.Constants
 import com.studio4plus.homerplayer2.base.intent.CommonIntent
 import org.koin.core.annotation.Factory
 import java.util.concurrent.TimeUnit
@@ -69,11 +68,11 @@ class KioskResumeWorker(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
-        val intent = Intent().apply {
-            setPackage(Constants.KioskSetupPackage)
-            action = CommonIntent.ACTION_KIOSK_RESUME
-        }
-        appContext.sendBroadcast(intent)
+        // Allowed from the background because the app is the device owner.
+        appContext.packageManager.getLaunchIntentForPackage(appContext.packageName)
+            ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            ?.putExtra(CommonIntent.EXTRA_RESUME_KIOSK, true)
+            ?.let { appContext.startActivity(it) }
         return Result.success()
     }
 }
