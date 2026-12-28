@@ -74,6 +74,9 @@ enum class TtsInitError {
 
 class TtsInitException(val error: TtsInitError, cause: Throwable? = null) : Exception(cause)
 
+// The speech engine's process has to start from scratch.
+private val RECONNECT_TIMEOUT = 5.seconds
+
 @Factory
 class SpeakerTts(private val appContext: Context, private val getLocale: LocaleProvider) : Speaker {
 
@@ -94,13 +97,23 @@ class SpeakerTts(private val appContext: Context, private val getLocale: LocaleP
 
     override suspend fun speakAndWait(text: CharSequence, initTimeout: Duration): SpeakResult {
         try {
-            val localTts =
+            var localTts =
                 withTimeoutOrNull(initTimeout) { getTts() }
                     ?: return SpeakResult.ERROR_TTS_INIT_TIMEOUT
 
             val id = UUID.randomUUID().toString()
 
-            val result = localTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+            var result = localTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+            if (result == TextToSpeech.ERROR) {
+                // The system kills the speech engine when it's idle, e.g. overnight, and the old
+                // connection never recovers: a new one is needed.
+                Timber.w("TTS connection lost, reconnecting.")
+                discard(localTts)
+                localTts =
+                    withTimeoutOrNull(maxOf(initTimeout, RECONNECT_TIMEOUT)) { getTts() }
+                        ?: return SpeakResult.ERROR_TTS_INIT_TIMEOUT
+                result = localTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+            }
             if (result == TextToSpeech.ERROR) {
                 Timber.w("TTS speak failed.")
                 return SpeakResult.ERROR_SAY
@@ -124,6 +137,11 @@ class SpeakerTts(private val appContext: Context, private val getLocale: LocaleP
     override fun shutdown() {
         tts?.shutdown()
         tts = null
+    }
+
+    private fun discard(deadTts: TextToSpeech) {
+        deadTts.shutdown()
+        if (tts === deadTts) tts = null
     }
 
     private suspend fun getTts(): TextToSpeech {

@@ -21,8 +21,8 @@ android {
         applicationId "it.audiolibri.nonna"
         minSdk libs.versions.android.minSdk.get().toInteger()
         targetSdk 36
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.0.1"
 
         // Note: don't set resConfigs, the app needs to support all languages regardless of available translations.
         buildConfigField("String[]", "SUPPORTED_TRANSLATIONS", "{ ${supportedTranslations.collect { "\"$it\"" }.join(", ")} }")
